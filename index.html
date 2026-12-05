@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff4d79">
+<meta name="description" content="קשר אמיתי – היכרויות לפי ערכים וחזון משותף. בלי החלקות: עונים פעם אחת על 7 שאלות עומק, והמערכת מוצאת חיבורים מדויקים.">
+<title>קשר אמיתי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="קשר אמיתי">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<div class="app" id="app">
+<main id="main" tabindex="-1">
+
+  <header class="top" id="top" hidden>
+    <a class="brand" href="#matches" id="logo" title="קשר אמיתי"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".5" stop-color="#ff4d79"/><stop offset="1" stop-color="#d81b60"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg1)"/><circle cx="19.5" cy="24" r="8.5" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="28.5" cy="24" r="8.5" fill="none" stroke="#fff" stroke-width="3.6" opacity=".85"/></svg><span>קשר <em>אמיתי</em></span></a>
+    <span class="pilot-tag" id="modeTag">פיילוט</span>
+  </header>
+
+  <!-- ===== 1. פתיחה ===== -->
+  <section class="view welcome" id="v-welcome" hidden>
+    <div class="w-brand"><svg class="logo-mark big" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".5" stop-color="#ff4d79"/><stop offset="1" stop-color="#d81b60"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg2)"/><circle cx="19.5" cy="24" r="8.5" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="28.5" cy="24" r="8.5" fill="none" stroke="#fff" stroke-width="3.6" opacity=".85"/></svg><p>קשר <em>אמיתי</em></p></div>
+    <div class="w-stack" aria-hidden="true">
+      <div class="w-card c1"><div class="w-ph" style="background:linear-gradient(165deg,#7fb6e8,#2f5f8f)"><b>א</b></div><div class="w-in"><b>אליה, 30</b><span>חזון: משפחה בקרוב</span></div><i class="w-pct">92%</i></div>
+      <div class="w-card c2"><div class="w-ph" style="background:linear-gradient(165deg,#ffb38a,#e0567a)"><b>ש</b></div><div class="w-in"><b>שירה, 27</b><span>בית מסורתי חם · נתינה</span></div><i class="w-pct hi">97%</i></div>
+      <div class="w-heart"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.5-7.5 10.2-7.5 10.2z" fill="#ff4d79"/></svg></div>
+    </div>
+    <div class="welcome-in">
+      <h1>מכירים לפי מה<br>שבאמת חשוב</h1>
+      <p class="lead">עונים פעם אחת על 7 שאלות עומק, והמערכת מוצאת לך התאמות לפי ערכים, חלומות וחזון משותף.</p>
+      <ul class="w-points">
+        <li><b>7</b><span>שאלות עומק,<br>פעם אחת</span></li>
+        <li><b>%</b><span>אחוז התאמה<br>על כל כרטיס</span></li>
+        <li><b>1:1</b><span>שיחה שמתחילה<br>ממה שמשותף</span></li>
+      </ul>
+      <button class="btn big w-cta" id="start">מתחילים</button>
+      <p class="login-line">כבר יש לך חשבון? <a href="#login">כניסה</a></p>
+      <button class="linkbtn w-quick" id="quickFill">מילוי מהיר לדוגמה (לבדיקה)</button>
+      <p class="legal-links"><button class="lnk" data-doc="terms">תנאי שימוש</button> · <button class="lnk" data-doc="privacy">מדיניות פרטיות</button></p>
+    </div>
+  </section>
+
+  <!-- ===== 2. הרשמה: שאלה אחת בכל מסך ===== -->
+  <section class="view ob" id="v-signup" hidden>
+    <div class="ob-top">
+      <button class="btn ghost sm" id="obBack">חזרה</button>
+      <div class="ob-prog" aria-hidden="true"><i id="obProg"></i></div>
+      <span class="ob-step" id="obStep"></span>
+    </div>
+    <form id="obForm" novalidate>
+      <div id="obBox"></div>
+      <div class="ob-foot"><button class="btn big" type="submit" id="obNext" disabled>המשך</button></div>
+    </form>
+  </section>
+
+  <!-- ===== 3. חשבון ואימות / כניסה ===== -->
+  <section class="view" id="v-verify" hidden>
+    <p class="step" id="acctStep">שלב 2 מתוך 2 · חשבון ואימות</p>
+    <h2 id="acctTitle">יצירת חשבון</h2>
+    <p class="sub" id="acctSub">כדי שכל מי שכאן יהיה אמיתי. כתובת המייל לא מוצגת לאף אחד.</p>
+    <div id="acctTrust">
+      <ul class="trust-steps"><li>אימייל מאומת</li><li>הצהרת כוונה רצינית</li><li>הצהרת כנות ואחריות</li><li>שאלון עומק שלם ורציני</li></ul>
+      <p class="sub">כשכל הארבעה מתקיימים, הפרופיל מקבל סימון <b>"פרופיל מאומת כוונה"</b>.</p>
+    </div>
+    <div class="seg acct-tabs" id="acctTabs" role="group" aria-label="דרך האימות">
+      <button type="button" data-am="code" aria-pressed="true">קוד חד-פעמי למייל</button>
+      <button type="button" data-am="pw" aria-pressed="false">אימייל וסיסמה</button>
+    </div>
+    <p class="err" id="acctErr" role="alert" hidden></p>
+    <p class="note" id="acctNote" role="status" hidden></p>
+
+    <form id="emailForm" class="form" novalidate>
+      <label class="field"><span>כתובת מייל</span><input id="fEmail" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@example.com"></label>
+      <button class="btn big" type="submit" id="emailGo">שליחת קוד</button>
+    </form>
+    <form id="codeForm" class="form" novalidate hidden>
+      <div class="demo-code" id="demoCode"></div>
+      <label class="field"><span id="codeLabel">הקוד שקיבלת</span><input id="fCode" inputmode="numeric" maxlength="6" dir="ltr" class="code" autocomplete="one-time-code"></label>
+      <button class="btn big" type="submit" id="codeGo">אימות והמשך</button>
+      <div class="row"><button class="btn ghost" type="button" id="resend">שליחת קוד חדש</button><button class="btn ghost" type="button" id="changeEmail">שינוי כתובת</button></div>
+    </form>
+    <form id="pwForm" class="form" novalidate hidden>
+      <div class="seg" role="group" aria-label="הרשמה או כניסה">
+        <button type="button" data-pwm="up" aria-pressed="true">חשבון חדש</button>
+        <button type="button" data-pwm="in" aria-pressed="false">כבר יש לי חשבון</button>
+      </div>
+      <label class="field" style="margin-top:12px"><span>כתובת מייל</span><input id="pEmail" type="email" inputmode="email" dir="ltr" autocomplete="email"></label>
+      <label class="field"><span>סיסמה (לפחות 8 תווים)</span><input id="pPw" type="password" dir="ltr" autocomplete="new-password" minlength="8"></label>
+      <button class="btn big" type="submit" id="pwGo">יצירת חשבון</button>
+    </form>
+    <button class="linkbtn" id="acctBack">חזרה לפרטים</button>
+  </section>
+
+  <!-- ===== 4. שאלון ===== -->
+  <section class="view quiz" id="v-quiz" hidden>
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    <p class="step" id="qStep"></p>
+    <div id="qBox"></div>
+    <div class="qnav">
+      <button class="btn ghost" id="qBack">חזרה</button>
+      <button class="btn" id="qNext" disabled>הבא</button>
+    </div>
+  </section>
+
+  <!-- ===== 5. ההתאמות שלי ===== -->
+  <section class="view" id="v-matches" hidden>
+    <div class="mhead">
+      <div class="seg viewsw" role="group" aria-label="תצוגה">
+        <button type="button" data-view="deck" aria-pressed="true">כרטיסים</button>
+        <button type="button" data-view="calm" aria-pressed="false">התאמות נבחרות</button>
+      </div>
+      <button class="btn ghost sm prefs-btn" data-go="prefs" aria-label="העדפות חיפוש"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>העדפות</button>
+    </div>
+    <h2 id="matchTitle">התאמות שנבחרו עבורך</h2>
+    <p id="matchNote" class="sub"></p>
+    <div class="focusbar" id="focusbar">
+      <div><b>היכרות ממוקדת</b><span class="sub">חיבור אחד בכל פעם, בלי הסחות</span></div>
+      <button class="tog" data-focus role="switch" aria-checked="false" aria-label="היכרות ממוקדת"><i></i></button>
+    </div>
+    <div id="updates"></div>
+    <p class="demo" id="demoNote">פיילוט: הפרופילים כאן בדויים, להדגמה בלבד</p>
+    <div id="list" class="list"></div>
+    <button class="linkbtn" data-feedback>שליחת משוב על החוויה</button>
+  </section>
+
+  <!-- ===== 6. השיחות שלי ===== -->
+  <section class="view" id="v-talks" hidden>
+    <h2>השיחות שלי</h2>
+    <p class="sub">כל שיחה מתחילה מחיבור אמיתי. אפשר לסיים כל שיחה בכבוד.</p>
+    <div id="talks" class="list"></div>
+  </section>
+
+  <!-- ===== 7. שיחה ===== -->
+  <section class="view chat" id="v-chat" hidden>
+    <div class="chat-h">
+      <button class="btn ghost sm" data-go="talks">חזרה</button>
+      <div class="av sm" id="chatAv"></div>
+      <div class="chat-who"><b id="chatName"></b><span id="chatSub"></span></div>
+      <button class="btn sm safe-btn" id="chatSafe" aria-haspopup="dialog">דיווח / חסימה</button>
+      <button class="btn ghost sm" id="chatMore" aria-haspopup="dialog">עוד</button>
+    </div>
+    <div class="rules" id="rules" hidden>
+      <p><b>תרבות השיח בקשר:</b> מדברים בכבוד ובכנות, לא לוחצים, לא מבקשים כסף ולא שולחים קישורים. מותר לסיים בכל רגע, בכבוד. אם משהו מרגיש לא נכון, כפתור "דיווח / חסימה" כאן למעלה מסתיר את הפרופיל מיד.</p>
+      <button class="btn ghost sm" id="rulesOk">הבנתי</button>
+    </div>
+    <details class="remind" id="remind">
+      <summary>למה נפגשתם</summary>
+      <div id="remindBody"></div>
+    </details>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="typing" id="typing" hidden><i></i><i></i><i></i><span id="typingName"></span></div>
+    <div class="sugg" id="sugg"></div>
+    <p class="pace" id="pace" hidden></p>
+    <p class="warn" id="msgWarn" role="alert" hidden></p>
+    <form class="send" id="sendForm">
+      <textarea id="msgIn" rows="1" placeholder="כתיבת הודעה…" aria-label="הודעה"></textarea>
+      <button class="btn" type="submit" id="sendBtn">שליחה</button>
+    </form>
+  </section>
+
+  <!-- ===== 8. החזון שלי ===== -->
+  <section class="view" id="v-vision" hidden>
+    <h2>החזון שלי</h2>
+    <p class="sub">ככה ההתאמות שלך מכירות אותך, עוד לפני שיחה.</p>
+    <div id="idCard"></div>
+    <div class="row" style="margin-top:0">
+      <button class="btn" id="editAll">עדכון התשובות שלי</button>
+      <button class="btn ghost" data-go="details">הפרטים שלי</button>
+      <button class="btn ghost" data-go="photos">התמונות שלי</button>
+    </div>
+    <button class="btn ghost big" data-go="prefs" style="margin-top:10px">העדפות חיפוש: גיל, מרחק, גובה ועוד</button>
+
+    <h3 class="sec">מצב החיבורים שלך השבוע</h3>
+    <div class="card digest" id="digest"></div>
+
+    <h3 class="sec">מה המנוע למד ממך</h3>
+    <div class="card" id="learnBox"></div>
+
+    <h3 class="sec">פרטיות וחשבון</h3>
+    <div class="card settings">
+      <div class="set">
+        <div><b>השהיית פרופיל זמנית</b><span class="sub">אחרים לא יראו אותך ולא יחושבו התאמות חדשות. השיחות נשמרות.</span></div>
+        <button class="tog" id="pause" role="switch" aria-checked="false" aria-label="השהיית פרופיל"><i></i></button>
+      </div>
+      <div class="set">
+        <div><b>היכרות ממוקדת</b><span class="sub">כששיחה פעילה, התאמות חדשות ממתינות עד שהיא תסתיים.</span></div>
+        <button class="tog" data-focus role="switch" aria-checked="false" aria-label="היכרות ממוקדת"><i></i></button>
+      </div>
+      <div class="set">
+        <div><b>עדכונים שקטים</b><span class="sub">רק כשיש התאמה חדשה מעל הסף, או הודעה בשיחה פעילה.</span></div>
+        <button class="tog" id="notify" role="switch" aria-checked="true" aria-label="עדכונים שקטים"><i></i></button>
+      </div>
+      <div class="set">
+        <div><b>סיכום שבועי</b><span class="sub">פעם בשבוע, תמונת מצב רגועה.</span></div>
+        <button class="tog" id="digestTog" role="switch" aria-checked="true" aria-label="סיכום שבועי"><i></i></button>
+      </div>
+      <div class="set">
+        <div><b>ייצוא הנתונים שלי</b><span class="sub">כל מה שנשמר עלייך, בקובץ אחד.</span></div>
+        <button class="btn ghost sm" id="export">ייצוא</button>
+      </div>
+      <div class="set">
+        <div><b>חסומים</b><span class="sub" id="blockedList">אין</span></div>
+      </div>
+      <div class="set">
+        <div><b>מחיקת חשבון ונתונים</b><span class="sub">מוחק הכל לצמיתות, כולל שיחות.</span></div>
+        <button class="btn ghost sm danger" id="delete">מחיקה</button>
+      </div>
+    </div>
+
+    <h3 class="sec">כלי פיילוט</h3>
+    <div class="card settings">
+      <div class="set">
+        <div><b>שיתוף הפיילוט</b><span class="sub">העתקת הקישור לשליחה לנסיינים בוואטסאפ.</span></div>
+        <button class="btn ghost sm" id="copyLink">העתק לינק לפיילוט</button>
+      </div>
+      <div class="set" id="accountRow" hidden>
+        <div><b>החשבון שלי</b><span class="sub" id="accountEmail"></span></div>
+        <button class="btn ghost sm" id="signOut">יציאה</button>
+      </div>
+      <div class="set" id="installRow">
+        <div><b>התקנה למסך הבית</b><span class="sub" id="installHint">קשר אמיתי עובדת כמו אפליקציה, בלי חנות.</span></div>
+        <button class="btn ghost sm" id="install">התקנה</button>
+      </div>
+      <div class="set">
+        <div><b>מסך מייסד</b><span class="sub">נתוני פיילוט ומשובים. מוגן בסיסמה.</span></div>
+        <a class="btn ghost sm" href="#admin">פתיחה</a>
+      </div>
+      <div class="set">
+        <div><b>משוב על החוויה</b><span class="sub" id="fbCount">3 שאלות קצרות.</span></div>
+        <button class="btn ghost sm" data-feedback>שליחת משוב</button>
+      </div>
+    </div>
+    <p class="legal-links"><button class="lnk" data-doc="terms">תנאי שימוש</button> · <button class="lnk" data-doc="privacy">מדיניות פרטיות</button></p>
+  </section>
+
+  <!-- ===== תמונות ===== -->
+  <section class="view ob" id="v-photos" hidden>
+    <div class="ob-top">
+      <button class="btn ghost sm" id="phBack">חזרה</button>
+      <div class="ob-prog" aria-hidden="true"><i id="phProg" style="width:88%"></i></div>
+      <span class="ob-step" id="phStep">כמעט סיימנו</span>
+    </div>
+    <h2 id="phTitle">עכשיו, תמונות</h2>
+    <p class="sub" id="phSub">אחרי שהכרנו אותך מבפנים, הוסף/י בין 1 ל-6 תמונות. הראשונה היא התמונה הראשית.</p>
+    <div class="ph-grid" id="phGrid"></div>
+    <input type="file" id="phFile" accept="image/*" multiple hidden>
+    <p class="err" id="phErr" role="alert" hidden></p>
+    <ul class="ph-tips">
+      <li>תמונה ברורה של הפנים, באור טבעי</li>
+      <li>בלי משקפי שמש ובלי פילטרים כבדים</li>
+      <li>תמונה אחת לפחות שלך לבד</li>
+    </ul>
+    <div class="ob-foot"><button class="btn big" id="phNext">המשך</button></div>
+  </section>
+
+  <!-- ===== העדפות חיפוש ===== -->
+  <section class="view" id="v-prefs" hidden>
+    <div class="ph"><button class="btn ghost sm" id="prefsBack">חזרה</button><h2>העדפות חיפוש</h2></div>
+    <p class="sub">מי יופיע לך. <b>חובה</b> מסנן לגמרי. <b>העדפה</b> רק מקדם את מי שמתאים/ה, בלי להעלים אף אחד.</p>
+    <div id="prefsBox"></div>
+    <div class="prefs-foot"><span id="prefsCount" aria-live="polite"></span><button class="btn" id="prefsSave">שמירה</button></div>
+  </section>
+
+  <!-- ===== הפרטים שלי ===== -->
+  <section class="view" id="v-details" hidden>
+    <div class="ph"><button class="btn ghost sm" id="detailsBack">חזרה</button><h2>הפרטים שלי</h2></div>
+    <p class="sub">כך מי שמחפש/ת יוכל/תוכל למצוא אותך. הכל רשות, ואפשר לשנות בכל רגע.</p>
+    <div id="detailsBox"></div>
+    <div class="ob-foot"><button class="btn big" id="detailsSave">שמירה</button><button class="linkbtn" id="detailsSkip" hidden>דילוג, אמלא אחר כך</button></div>
+  </section>
+
+  <!-- ===== 9. מסך מייסד ===== -->
+  <section class="view" id="v-admin" hidden>
+    <button class="btn ghost sm" id="adminBack">חזרה</button>
+    <h2>מסך מייסד</h2>
+    <form id="adminLogin" class="form" novalidate>
+      <label class="field"><span>סיסמת פיילוט</span><input id="adminPw" type="password" autocomplete="current-password"></label>
+      <p class="err" id="adminErr" role="alert" hidden>סיסמה שגויה</p>
+      <button class="btn big" type="submit">כניסה</button>
+    </form>
+    <div id="adminBody" hidden></div>
+  </section>
+
+</main>
+</div>
+
+<!-- ניווט תחתון -->
+<nav class="tabs" id="tabs" hidden aria-label="ניווט ראשי">
+  <a href="#matches" data-tab="matches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12c0-4 3-6 7-3s7 0 7 3-3 6-7 3-7 0-7-3z"/></svg>ההתאמות שלי</a>
+  <a href="#talks" data-tab="talks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>השיחות שלי<span class="badge" id="badge" hidden></span></a>
+  <a href="#vision" data-tab="vision"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>החזון שלי</a>
+</nav>
+
+<!-- חלון כללי -->
+<div class="veil" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet-h"><h3 id="mTitle"></h3><button class="btn ghost sm" id="mClose">סגירה</button></div>
+    <div class="sheet-b" id="mBody"></div>
+  </div>
+</div>
+
+<!-- מנוע ההתאמה רץ -->
+<div class="calc" id="calc" hidden role="status">
+  <svg width="84" height="84" viewBox="0 0 40 40" aria-hidden="true"><path class="k1" d="M8 20c0-7 6-11 12-6s12 1 12 6-6 11-12 6-12-1-12-6z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path class="k2" d="M20 14c-4 3-4 9 0 12" fill="none" stroke="#b3263a" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <p id="calcLine"></p>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<!-- הודעת רשת רגועה -->
+<div class="net" id="net" role="alert" hidden>
+  <p id="netMsg"></p>
+  <div><button class="btn sm" id="netRetry">ניסיון חוזר</button><button class="btn ghost sm" id="netHide">הבנתי</button></div>
+</div>
+
+<!-- מסמכים משפטיים (נפתחים בחלון) -->
+<template id="doc-terms">
+  <p class="draft">גרסת פיילוט. מומלץ לעבור עליה עם עורך דין לפני השקה לציבור.</p>
+  <p>עודכן לאחרונה: 5 בדצמבר 2026</p>
+
+    <h3>1. מי אנחנו ומה השירות</h3>
+    <p>"קשר אמיתי" (להלן: "השירות") מופעל על ידי דלאל יהונתן, עוסק פטור מס׳ 206998205. השירות הוא כלי להיכרות בין אנשים לפי ערכים וחזון משותף. השימוש בשירות מהווה הסכמה לתנאים אלה ולמדיניות הפרטיות.</p>
+
+    <h3>2. גיל ותנאי הצטרפות</h3>
+    <ul>
+      <li>השירות מיועד לבני ובנות 18 ומעלה בלבד.</li>
+      <li>כל משתמש מצהיר שהוא פנוי לקשר זוגי, ושהוא מצטרף מתוך כוונה כנה להכיר.</li>
+      <li>מותר להחזיק חשבון אחד בלבד לכל אדם.</li>
+    </ul>
+
+    <h3>3. כנות והתנהגות</h3>
+    <p>המשתמש מתחייב למסור פרטים נכונים ועדכניים ולנהוג בכבוד. אסור:</p>
+    <ul>
+      <li>להתחזות לאדם אחר או להציג פרטים כוזבים.</li>
+      <li>להטריד, לאיים, לפגוע או לשלוח תוכן מיני, פוגעני או גזעני.</li>
+      <li>לפרסם, למכור או לגייס לשירותים מסחריים, או לשלוח הודעות ספאם.</li>
+      <li>לאסוף, להעתיק או לפרסם מידע על משתמשים אחרים מחוץ לשירות.</li>
+      <li>לבקש כסף או טובות הנאה ממשתמשים אחרים.</li>
+    </ul>
+
+    <h3>4. אין התחייבות לתוצאה ואין בדיקת רקע</h3>
+    <p>השירות מחבר בין אנשים בלבד. איננו מתחייבים שתימצא התאמה או שקשר יצליח, ואיננו עורכים בדיקת רקע פלילית או אישית למשתמשים. אחוז ההתאמה הוא הערכה המבוססת על התשובות שמסרו המשתמשים, ולא קביעה. מומלץ לקבוע פגישה ראשונה במקום ציבורי, לעדכן אדם קרוב, ולא למסור פרטים כספיים.</p>
+
+    <h3>5. דיווח, חסימה והשעיה</h3>
+    <p>בכל שיחה אפשר לחסום משתמש או לדווח עליו. אנחנו רשאים לבדוק דיווחים, להשעות או להסיר משתמש שמפר את התנאים או פוגע באחרים, ולהסיר תוכן, לפי שיקול דעתנו ובהתאם לדין.</p>
+
+    <h3>6. התוכן שלך</h3>
+    <p>התוכן שאת/ה מעלה (תשובות, החלום האישי, תמונות והודעות) נשאר שלך. את/ה נותן/ת לנו רישיון מוגבל להציג אותו בתוך השירות למשתמשים שהותאמו לך, ולעבד אותו לצורך הפעלת השירות בלבד. הרישיון מסתיים עם מחיקת החשבון, למעט מה שנדרש לשמור לפי דין.</p>
+
+    <h3>7. קניין רוחני</h3>
+    <p>כל הזכויות בשירות, כולל השם, העיצוב, הקוד, אלגוריתם ההתאמה והשאלונים, שייכות לדלאל יהונתן. אין להעתיק, לשכפל או לעשות בהם שימוש מסחרי בלי אישור בכתב.</p>
+
+    <h3>8. הגבלת אחריות</h3>
+    <p>השירות ניתן כמות שהוא. איננו אחראים לתקלות, להפסקות זמינות, או למעשים ולמחדלים של משתמשים, בתוך השירות ומחוצה לו, ככל שהדין מאפשר.</p>
+
+    <h3>9. תשלומים ומנויים</h3>
+    <p>כרגע השירות חינמי. אם יוצע בעתיד מנוי בתשלום, תנאי החיוב, החידוש והביטול יוצגו לפני הרכישה, וזכויות הביטול יחולו לפי הדין בישראל ולפי כללי חנויות האפליקציות.</p>
+
+    <h3>10. שינויים בתנאים</h3>
+    <p>נוכל לעדכן תנאים אלה. על שינוי מהותי נודיע בתוך השירות לפני שייכנס לתוקף.</p>
+
+    <h3>11. דין וסמכות שיפוט</h3>
+    <p>על תנאים אלה יחול הדין הישראלי. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בכפר סבא.</p>
+
+    <h3>12. יצירת קשר</h3>
+    <p><a href="mailto:Yehonatandalal1@gmail.com" dir="ltr">Yehonatandalal1@gmail.com</a></p>
+</template>
+<template id="doc-privacy">
+  <p class="draft">גרסת פיילוט. מומלץ לעבור עליה עם עורך דין ולוודא התאמה לחוק הגנת הפרטיות ולתקנות אבטחת מידע לפני השקה לציבור.</p>
+    <p><b>בגרסת הפיילוט הנוכחית:</b> כל המידע נשמר רק בדפדפן שלך, במכשיר שלך, ולא נשלח לשום שרת. קוד האימות הוא קוד הדגמה. בגרסת הענן המידע נשמר בשרתי Supabase, לפי ההרשאות שבמדיניות זו.</p>
+
+    <h3>1. איזה מידע נאסף</h3>
+    <ul>
+      <li>פרטי פרופיל: שם פרטי, גיל, עיר ומין.</li>
+      <li>תשובות לשאלון הערכים והחזון, החלום האישי, ופרטים שבחרת למלא (גובה, צבע עיניים ושיער, מצב משפחתי, השכלה ועוד) והעדפות החיפוש שלך.</li><li>מוצא: רק אם בחרת למלא. כברירת מחדל הוא נשמר במכשיר שלך בלבד, ולא מוצג לאחרים ולא נשלח לשרת, אלא אם סימנת "להציג בפרופיל".</li>
+      <li>הודעות בשיחות, דיווחים וחסימות.</li>
+      <li>נתונים טכניים: סוג מכשיר, זמני שימוש ונתוני התחברות.</li>
+      <li>כתובת מייל לאימות ולכניסה. הכתובת לא מוצגת למשתמשים אחרים.</li><li>משוב על החוויה, אם בחרת לשלוח.</li>
+    </ul>
+
+    <h3>2. מידע רגיש</h3>
+    <p>התשובות על שבת, כשרות, מסורת ואמונה הן מידע על אמונות והשקפות, ונחשבות למידע רגיש. אנחנו אוספים אותן רק בהסכמה מפורשת שלך בזמן ההרשמה, ומשתמשים בהן רק כדי לחשב התאמות ולהציג אותן למי שהותאם לך. אפשר לחזור בך מההסכמה בכל רגע על ידי מחיקת החשבון.</p>
+
+    <h3>3. למה אנחנו משתמשים במידע</h3>
+    <ul>
+      <li>חישוב התאמות והצגתן.</li>
+      <li>הפעלת השיחות ובניית שאלות פתיחה.</li>
+      <li>בטיחות: טיפול בדיווחים, מניעת התחזות והטרדות.</li>
+      <li>שיפור השירות, על בסיס נתונים מצטברים שלא מזהים אותך.</li>
+    </ul>
+
+    <h3>4. מי רואה מה</h3>
+    <p>מי שהותאם לך רואה את שמך הפרטי, גילך, העיר (אם בחרת להציג), המשפט האישי ונקודות החיבור ביניכם. איננו מוכרים מידע אישי לאף גורם, ואיננו מציגים פרסומות מותאמות לפי המידע הרגיש.</p>
+
+    <h3>5. ספקים חיצוניים</h3>
+    <p>המידע יאוחסן אצל ספקי ענן ואבטחה, שעשויים לשמור אותו מחוץ לישראל, בכפוף להסכמים שמחייבים אותם לשמור עליו: Supabase (אחסון, מאגר נתונים ואימות) ו-Vercel (אירוח האתר).</p>
+
+    <h3>6. אבטחה ושמירה</h3>
+    <p>המידע מוצפן בהעברה ובאחסון, והגישה אליו מוגבלת. מידע של חשבון שנמחק יימחק תוך 30 ימים, למעט מה שחובה לשמור לפי דין או לצורך טיפול בתלונה.</p>
+
+    <h3>7. הזכויות שלך</h3>
+    <ul>
+      <li>לעיין במידע שנשמר עלייך ולבקש לתקן אותו.</li>
+      <li>להשהות את הפרופיל בכל רגע.</li><li>לייצא את כל הנתונים שלך מעמוד "החזון שלי".</li>
+      <li>למחוק את החשבון וכל המידע, ישירות מתוך עמוד "החזון שלי".</li>
+    </ul>
+
+    <h3>8. קטינים</h3>
+    <p>השירות לא מיועד למי שמתחת לגיל 18. אם יתברר שנפתח חשבון של קטין, הוא יימחק.</p>
+
+    <h3>9. שינויים ויצירת קשר</h3>
+    <p>על שינוי מהותי במדיניות נודיע בתוך השירות. לשאלות ולבקשות בנושא פרטיות: דלאל יהונתן, <a href="mailto:Yehonatandalal1@gmail.com" dir="ltr">Yehonatandalal1@gmail.com</a>.</p>
+</template>
+
+<script src="api/config"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="storage.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
