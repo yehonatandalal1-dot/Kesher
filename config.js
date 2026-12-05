@@ -1,9 +1,7 @@
 /* קשר – הגדרות
    ------------------------------------------------------------------
-   חיבור ל-Supabase, בשתי דרכים (מספיקה אחת):
-     א. Vercel → Settings → Environment Variables: SUPABASE_URL ו-SUPABASE_ANON_KEY
-        (נטענים דרך api/config.js, בלי לגעת בקוד).
-     ב. הגדרה מהירה: למלא את url ו-anonKey כאן למטה.
+   חיבור ל-Supabase: ממלאים את url ו-anonKey כאן למטה (Supabase → Project Settings → API).
+   (אפשר לשלוח אותם ל-Claude, והוא יחזיר קובץ config.js מוכן להעלאה.)
    כשאין פרטים תקינים, isCloudEnabled = false והאפליקציה עובדת במצב פיילוט מקומי, בשקט.
    anonKey הוא המפתח הציבורי (anon / publishable). לעולם לא service_role.
    ------------------------------------------------------------------ */

@@ -23,14 +23,13 @@
 | `index.html` | כל המסכים, תנאי שימוש ומדיניות פרטיות (טיוטות) |
 | `style.css` | עיצוב, מובייל-פירסט, RTL, מצב כהה |
 | `config.js` | `SUPABASE_CONFIG` (url, anonKey, isCloudEnabled) והגדרות האפליקציה |
-| `api/config.js` | פונקציית Vercel שמגישה את משתני הסביבה של Supabase |
 | `data.js` | 7 השאלות, אשכולות סמנטיים, פרופילי הדגמה |
 | `storage.js` | `storageService`: מתאם מקומי ומתאם Supabase עם אותו ממשק |
 | `engine.js` | מנוע ההתאמה, הסברים, בדיקות תקינות, סינון הודעות |
 | `app.js` | הממשק והזרימה |
 | `supabase_schema.sql` | טבלאות, הרשאות RLS, Realtime ופונקציות ניהול (כולל הכל, למי שמתחיל עכשיו) |
 | `supabase_update_details.sql` | רק למי שכבר הריץ גרסה קודמת: מוסיף פרטים אישיים והעדפות חיפוש |
-| `manifest.json`, `sw.js`, `icons/` | התקנה למסך הבית |
+| `manifest.json`, `sw.js`, קבצי `icon-*.png` | התקנה למסך הבית |
 
 ## העלאה ל-Vercel (מצב פיילוט)
 1. ב-github.com: **New repository** בשם `kesher`, ואז **uploading an existing file**. גוררים את **כל** הקבצים והתיקיות (`icons`, `api`), ולוחצים **Commit**.

@@ -1,9 +1,9 @@
 /* קשר – Service Worker
    מעטפת האפליקציה נשמרת במטמון כדי שתיפתח מיד, גם בחיבור חלש.
    כשמעדכנים קבצים: מעלים את מספר הגרסה ב-CACHE. */
-const CACHE = 'kesher-v8';
+const CACHE = 'kesher-v9';
 const SHELL = ['./', './index.html', './style.css', './config.js', './data.js', './storage.js', './engine.js', './app.js',
-  './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
+  './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
