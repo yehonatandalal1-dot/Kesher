@@ -179,3 +179,16 @@ function checkMessage(text, history = []) {
 
 return {match, reasons, explain, sharedLife, gaps, openers, quality, checkMessage, AXES, weight, scanText};
 })();
+function playClickSound(soundUrl = '/sounds/click.mp3') {
+  const audio = new Audio(soundUrl);
+  audio.volume = 0.7;
+  audio.currentTime = 0;
+  audio.play().catch(() => {});
+}
+
+document.addEventListener('click', (event) => {
+  const btn = event.target.closest('button, [role="button"], .btn');
+  if (btn) {
+    playClickSound('/sounds/click.mp3');
+  }
+});
