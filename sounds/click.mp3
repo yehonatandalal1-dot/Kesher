@@ -1,0 +1,13 @@
+function playClickSound(soundUrl = '/sounds/clic23.mp3') {
+  const audio = new Audio(soundUrl);
+  audio.volume = 0.7;
+  audio.currentTime = 0;
+  audio.play().catch(() => {});
+}
+
+document.addEventListener('click', (event) => {
+  const btn = event.target.closest('button');
+  if (btn) {
+    playClickSound('/sounds/clic23.mp3');
+  }
+});
