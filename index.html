@@ -427,5 +427,26 @@
 <script src="storage.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
+<div id="legal-footer-bar" style="padding:16px;text-align:center;font-size:14px;">
+  <a href="/privacy.html" target="_blank" rel="noopener noreferrer">מדיניות פרטיות</a>
+</div>
+
+<script>
+(function () {
+  const delBtn = document.getElementById('delete');
+  if (!delBtn) return;
+
+  delBtn.addEventListener('click', () => {
+    const ok = window.confirm(
+      'האם למחוק את החשבון ואת כל הנתונים לצמיתות? פעולה זו אינה הפיכה.'
+    );
+    if (!ok) return;
+
+    if (typeof window.kesherDeleteAccount === 'function') {
+      window.kesherDeleteAccount();
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
