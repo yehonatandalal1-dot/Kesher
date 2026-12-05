@@ -6,8 +6,8 @@
    anonKey הוא המפתח הציבורי (anon / publishable). לעולם לא service_role.
    ------------------------------------------------------------------ */
 window.SUPABASE_CONFIG = {
-  url: (window.SUPABASE_ENV && window.SUPABASE_ENV.url) || 'https://khpxlmlxnosgqxoydlmp.supabase.co',
-  anonKey: (window.SUPABASE_ENV && window.SUPABASE_ENV.anonKey) || 'sb_publishable_s1-MKjKR913WUIF1XlwjYA_Tfdime-0',
+  url: 'https://khpxlmlxnosgqxoydlmp.supabase.co',
+  anonKey: 'sb_publishable_s1-MKjKR913WUIF1XlwjYA_Tfdime-0',
   includeDemoProfiles: true   // בפיילוט: להציג גם פרופילי הדגמה (מסומנים) עד שיש מספיק משתמשים אמיתיים
 };
 
