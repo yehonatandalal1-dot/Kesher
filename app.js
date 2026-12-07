@@ -258,7 +258,8 @@ function openModal(title, html, mount) {
   if (mount) mount($('mBody'));
   setTimeout(() => ($('mBody').querySelector('[autofocus]') || $('mClose')).focus(), 30);
 }
-function closeModal() { $('modal').hidden = true; $('mBody').innerHTML = ''; if (modalLast && document.contains(modalLast)) modalLast.focus(); }
+function closeModal() { $('modal').hidden = true; $('mBody').innerHTML = ''; if (modalLast && document.contains(modalLast)) modalLast.focus();
+  if (legalPending) { legalPending = false; setTimeout(checkLegal, 50); } }
 $('mClose').onclick = closeModal;
 $('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
 document.addEventListener('keydown', e => {
@@ -270,13 +271,30 @@ document.addEventListener('keydown', e => {
     else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
   }
 });
-function openDoc(k) { openModal(k === 'terms' ? 'תנאי שימוש' : 'מדיניות פרטיות', `<div class="doc">${$('doc-' + k).innerHTML}</div>`); }
+const DOC_TITLES = {terms: 'תנאי שימוש', privacy: 'מדיניות פרטיות', access: 'הצהרת נגישות'};
+let legalPending = false;
+function openDoc(k) { if ($('legalOk')) legalPending = true; openModal(DOC_TITLES[k] || '', `<div class="doc">${$('doc-' + k).innerHTML}</div>`); }
+const LEGAL_V = C.legalVersion || '1';
+// עדכון מהותי במסמכים: מבקשים אישור מחדש פעם אחת, ושומרים גרסה ומועד
+function checkLegal() {
+  const u = S.user; if (!u || u.demo || !u.consents || u.consents.v === LEGAL_V || stage() !== 'ready') return;
+  openModal('עדכנו את התנאים', `<p>עדכנו את תנאי השימוש ואת מדיניות הפרטיות, והוספנו הצהרת נגישות. כדי להמשיך, אשר/י שקראת את המסמכים המעודכנים.</p>
+    <p class="legal-links"><button type="button" class="lnk" data-doc="terms">תנאי שימוש</button> · <button type="button" class="lnk" data-doc="privacy">מדיניות פרטיות</button> · <button type="button" class="lnk" data-doc="access">הצהרת נגישות</button></p>
+    <label class="check"><input type="checkbox" id="legalOk"><span>קראתי ואני מסכים/ה לתנאי השימוש ולמדיניות הפרטיות המעודכנים</span></label>
+    <button class="btn" id="legalSave" disabled>אישור והמשך</button>`, b => {
+    b.querySelector('#legalOk').onchange = e => { b.querySelector('#legalSave').disabled = !e.target.checked; };
+    b.querySelector('#legalSave').onclick = async () => {
+      S.user = await store.saveUser({...S.user, consents: {...S.user.consents, terms: true, at: nowIso(), v: LEGAL_V}});
+      store.track('legal_reaccept', {v: LEGAL_V}); closeModal(); toast('תודה, האישור נשמר');
+    };
+  });
+}
 
 // ======================= פתיחה + מילוי מהיר =======================
 $('start').onclick = () => go('signup');
 $('quickFill').onclick = async () => {
   S.user = await store.saveUser({name: 'יהונתן', age: 28, g: 'm', seek: 'f', region: 'ירושלים והסביבה', phone: '050-0000000',
-    verified: true, verifiedAt: nowIso(), consents: {intent: true, honesty: true, terms: true, sensitive: true, at: nowIso()}, demo: true});
+    verified: true, verifiedAt: nowIso(), consents: {intent: true, honesty: true, terms: true, sensitive: true, at: nowIso(), v: LEGAL_V}, demo: true});
   S.answers = await store.saveAnswers({a: clone(SAMPLE.a), dreamText: SAMPLE.dreamText});
   S.prefs = defaultPrefs(); await store.savePrefs(S.prefs);
   S.cands = await store.listCandidates(S.user);
@@ -372,7 +390,7 @@ $('obForm').onsubmit = async e => {
   if (ob.i < OB_STEPS - 1) { ob.i++; paintOb(); return; }
   const d = ob.d, prev = S.user || {}, first = !S.user;
   S.user = await store.saveUser({...prev, name: d.name, age: d.age, birth: d.bd, region: d.region, g: d.dir, seek: d.dir === 'm' ? 'f' : 'm',
-    verified: !!prev.verified || !!session, consents: {intent: true, honesty: true, terms: true, sensitive: true, at: prev.consents?.at || nowIso()}});
+    verified: !!prev.verified || !!session, consents: {intent: true, honesty: true, terms: true, sensitive: true, at: nowIso(), v: LEGAL_V}});
   if (first) store.track('signup', {region: S.user.region, g: S.user.g});
   if (!S.prefs) { S.prefs = defaultPrefs(); await store.savePrefs(S.prefs); }
   S.cands = await store.listCandidates(S.user);
@@ -543,7 +561,7 @@ async function afterAuth() {
     if (!S.user.verified) S.user = await store.saveUser({...S.user, verified: true, verifiedAt: nowIso()});
   }
   S.cands = await store.listCandidates(S.user);
-  await refreshTrust(); startRealtime();
+  await refreshTrust(); startRealtime(); setTimeout(checkLegal, 1200);
   toast(loginMode ? `ברוך/ה השב/ה, ${S.user.name}` : 'האימות הושלם'); qi = 0; editMode = null;
   if (S.answers) await checkNewMatches();
   go(S.answers ? 'matches' : 'quiz');
@@ -1322,5 +1340,6 @@ async function loadState() {
   if (/[?&]debug\b/.test(location.search)) window.__kesher = {S, get store() { return store; }}; // כלי פיתוח בלבד
   startRealtime();
   route();
+  setTimeout(checkLegal, 600);
 })();
 }
